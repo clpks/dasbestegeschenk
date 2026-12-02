@@ -1,0 +1,18 @@
+{
+  "slug": "verkehr",
+  "name": "Verkehr & Mobilität",
+  "teaser": "Das eine Fahrrad, das einfach funktioniert – keine Geschmacksfrage, sondern die verlässlichste Lösung.",
+  "problem": "Ein Geschenk für jemanden, der täglich unterwegs ist und ein Fahrrad braucht, das hält, was es verspricht – ohne stundenlangen Modellvergleich.",
+  "products": [
+    {
+      "id": "sipri-fahrrad-store",
+      "name": "SiPRi Fahrrad-Store",
+      "amazonUrl": "https://www.amazon.de/stores/SiPRi/page/1D1D84D4-B73A-422A-9D69-42B9679C27C1",
+      "image": "/images/verkehr/sipri-fahrrad.jpg",
+      "rank": "beste-wahl",
+      "priceNote": "Preis variiert je Modell – siehe Store",
+      "whyBest": "Durchgehend starke Bewertungen über mehrere Modelle und Größen hinweg, klare Variantenauswahl statt Einzelmodell-Lotterie.",
+      "description": "Amazon-Markenstore mit der Fahrrad-Reihe von SiPRi. Statt eines einzelnen Modells verlinken wir bewusst den Store, da hier je nach Körpergröße und Einsatzzweck die passende Variante gewählt werden kann."
+    }
+  ]
+}

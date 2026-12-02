@@ -1,0 +1,18 @@
+{
+  "slug": "gesundheit-unterwegs",
+  "name": "Gesundheit unterwegs",
+  "teaser": "Insektenstiche lindern ohne Chemie – in Sekunden, überall einsetzbar.",
+  "problem": "Ein Geschenk für jemanden, der oft draußen unterwegs ist (Camping, Garten, Reisen) und eine schnelle, chemiefreie Lösung gegen Insektenstiche braucht.",
+  "products": [
+    {
+      "id": "heat-insektenstichheiler",
+      "name": "heat Insektenstichheiler",
+      "asin": "B0D26GWWD1",
+      "image": "/images/gesundheit-unterwegs/heat-insektenstichheiler.jpg",
+      "rank": "beste-wahl",
+      "priceNote": "Einmalanschaffung, kein Verbrauchsmaterial nötig",
+      "whyBest": "Konzentrierte Wärme statt Chemie: wirkt in Sekunden, batteriebetrieben, passt in jede Tasche, keine Nachfüllpacks nötig – damit unterm Strich günstiger und einfacher als Cremes oder Sticks.",
+      "description": "Smartphone-großer Insektenstichheiler, der mit konzentrierter Wärme das Jucken und Schwellen nach Mücken- und anderen Insektenstichen lindert. Chemiefrei, wiederverwendbar, für unterwegs und zuhause."
+    }
+  ]
+}

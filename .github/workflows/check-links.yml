@@ -1,0 +1,36 @@
+name: Check affiliate links
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # täglich ~06:17 UTC
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'data/categories/**'
+
+permissions:
+  contents: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check links
+        env:
+          AMAZON_TRACKING_ID: ${{ secrets.AMAZON_TRACKING_ID }}
+        run: node scripts/check-links.mjs
+
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/link-check-report.json
+          git diff --cached --quiet || git commit -m "Update link-check report"
+          git push
