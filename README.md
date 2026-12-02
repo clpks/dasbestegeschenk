@@ -9,10 +9,13 @@ Amazon-Partnerprogramm (Affiliate-Links).
 - [x] Next.js + TypeScript + Tailwind Grundgerüst
 - [x] Datenmodell für Kategorien/Produkte (`data/categories/*.json`, Zod-validiert)
 - [x] Affiliate-Link-Builder (`lib/affiliate.ts`) – hängt den Tracking-Tag automatisch an
-- [x] Homepage + Kategorie-Seiten
+- [x] Homepage: Instagram-Stories-artige Leiste oben (Video/Bild je Kategorie) +
+      Grid mit allen Geschenkvorschlägen darunter
+- [x] Kategorie-Seiten (Detailansicht je Kategorie)
 - [x] Beispiel-Kategorien: `verkehr` (Fahrrad), `gesundheit-unterwegs` (Insektenstichheiler)
 - [x] Täglicher Link-Check per GitHub Action
-- [ ] Produktfotos unter `public/images/<kategorie>/` ablegen (noch Platzhalter)
+- [ ] Produktfotos unter `public/images/<kategorie>/` ablegen (aktuell genereller Platzhalter)
+- [ ] Kurze Videos je Kategorie für die Stories-Leiste ergänzen (siehe unten)
 - [ ] Amazon PA-API anbinden, sobald Zugang besteht (siehe unten)
 - [ ] Domain + Vercel-Deployment einrichten
 - [ ] Weitere Kategorien befüllen
@@ -27,6 +30,8 @@ Jede Kategorie ist eine JSON-Datei unter `data/categories/`, z.B.:
   "name": "Verkehr & Mobilität",
   "teaser": "Ein Satz, der auf der Startseite steht",
   "problem": "Welches konkrete Problem löst diese Kategorie?",
+  "video": "/videos/verkehr.mp4",
+  "videoPoster": "/images/verkehr/cover.jpg",
   "products": [
     {
       "id": "eindeutige-id",
@@ -45,10 +50,25 @@ Jede Kategorie ist eine JSON-Datei unter `data/categories/`, z.B.:
 - Entweder `asin` (für normale Produktseiten, erzeugt einen kanonischen
   `amazon.de/dp/ASIN`-Link) **oder** `amazonUrl` angeben (z.B. für
   Amazon-Stores ohne einzelne Produktseite wie den Fahrrad-Store).
+- `video`/`videoPoster` sind optional: Pfad zu einer mp4 (unter `public/`
+  oder eine externe URL) bzw. deren Vorschaubild. Ohne `video` zeigt die
+  Story stattdessen `videoPoster` bzw. das erste Produktbild für ein paar
+  Sekunden an – die Seite funktioniert also auch ganz ohne Videos.
 - Die Datei wird beim Build automatisch eingelesen und validiert
   (`lib/schema.ts`) – fehlerhafte Daten brechen den Build mit einer klaren
   Fehlermeldung ab, statt live kaputt zu gehen.
 - Eine neue Kategorie = eine neue JSON-Datei. Kein Code-Änderung nötig.
+- Platzhalterbild `public/images/placeholder.jpg`, solange noch kein
+  echtes Produktfoto vorliegt.
+
+### Videos für die Stories-Leiste
+
+Kurze Videos (5–15 Sek.) sind das Herzstück des Story-Formats. Wichtig:
+**kein Amazon-Produktvideo 1:1 übernehmen** – die gehören dem Hersteller/der
+Marke, nicht dir, und eine Neuveröffentlichung ohne Lizenz ist ein
+Urheberrechtsrisiko. Stattdessen eignen sich eigene kurze Clips (z.B. das
+Produkt kurz in Aktion zeigen) oder lizenzierte/eigene Demo-Aufnahmen. Bis
+solche Clips existieren, läuft die Seite automatisch im Bild-Modus weiter.
 
 ## Affiliate-Links aktuell halten
 

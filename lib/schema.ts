@@ -21,6 +21,12 @@ export const CategorySchema = z.object({
   name: z.string().min(1),
   teaser: z.string().min(1),
   problem: z.string().min(1),
+  // Kurzes Video zur aktuell besten Wahl dieser Kategorie, gezeigt im
+  // Story-Viewer (lokaler Pfad unter /public oder externe Video-URL).
+  // Optional: ohne Video zeigt die Story stattdessen videoPoster/das erste
+  // Produktbild für ein paar Sekunden an.
+  video: z.string().min(1).optional(),
+  videoPoster: z.string().min(1).optional(),
   products: z.array(ProductSchema).min(1),
 });
 

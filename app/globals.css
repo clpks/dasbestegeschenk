@@ -6,3 +6,12 @@ body {
   background-color: #fafaf8;
   color: #14181f;
 }
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

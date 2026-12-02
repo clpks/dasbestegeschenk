@@ -1,10 +1,7 @@
 import Image from 'next/image';
 import type { Product } from '@/lib/schema';
-import { buildAffiliateUrl } from '@/lib/affiliate';
 
-export function ProductCard({ product }: { product: Product }) {
-  const url = buildAffiliateUrl(product);
-
+export function ProductCard({ product, href }: { product: Product; href: string }) {
   return (
     <div className="rounded-xl border border-ink/10 bg-white p-6">
       {product.rank === 'beste-wahl' && (
@@ -30,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <p className="mt-4 text-sm text-ink/70">{product.description}</p>
       <a
-        href={url}
+        href={href}
         target="_blank"
         rel="noopener noreferrer sponsored"
         className="mt-5 inline-block rounded-md bg-accent px-5 py-2.5 font-medium text-white transition hover:bg-accent/90"

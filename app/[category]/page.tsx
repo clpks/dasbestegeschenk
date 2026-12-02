@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getAllCategories, getCategoryBySlug } from '@/lib/categories';
+import { buildAffiliateUrl } from '@/lib/affiliate';
 import { ProductCard } from '@/components/ProductCard';
 
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export default async function CategoryPage({
       <p className="mt-3 text-ink/70">{category.problem}</p>
       <div className="mt-8 space-y-5">
         {category.products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} href={buildAffiliateUrl(product)} />
         ))}
       </div>
     </div>
