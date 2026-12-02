@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Category } from '@/lib/schema';
 import { markStoryViewed } from '@/lib/viewed-stories';
+import { gradientFor } from '@/lib/gradients';
+import { PLACEHOLDER_IMAGE } from '@/lib/constants';
+import { MediaIcon } from '@/components/MediaIcon';
 
 const IMAGE_DURATION_MS = 5000;
 
@@ -23,6 +26,9 @@ export function StoryViewer({
 
   const category = categories[index];
   const bestPick = category.products[0];
+  const poster = category.videoPoster ?? bestPick.image;
+  const hasRealPoster = poster !== PLACEHOLDER_IMAGE;
+  const gradient = gradientFor(index);
 
   const goTo = useCallback(
     (next: number) => {
@@ -90,16 +96,16 @@ export function StoryViewer({
 
         <div className="absolute inset-x-0 top-6 z-10 flex items-center justify-between px-4 pt-3">
           <div className="flex items-center gap-2 text-white">
-            <span className="relative h-8 w-8 overflow-hidden rounded-full bg-white/20">
-              <Image
-                src={category.videoPoster ?? bestPick.image}
-                alt=""
-                fill
-                sizes="32px"
-                className="object-cover"
-              />
+            <span
+              className={`relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br ${gradient.bg}`}
+            >
+              {hasRealPoster ? (
+                <Image src={poster} alt="" fill sizes="32px" className="object-cover" />
+              ) : (
+                <MediaIcon className="h-4 w-4 text-white" />
+              )}
             </span>
-            <span className="text-sm font-medium">{category.name}</span>
+            <span className="font-heading text-sm font-bold">{category.name}</span>
           </div>
           <button
             onClick={onClose}
@@ -126,14 +132,18 @@ export function StoryViewer({
               }}
               onEnded={() => goTo(index + 1)}
             />
-          ) : (
+          ) : hasRealPoster ? (
             <Image
-              src={category.videoPoster ?? bestPick.image}
+              src={poster}
               alt={category.name}
               fill
               sizes="(max-width: 640px) 100vw, 448px"
               className="object-cover"
             />
+          ) : (
+            <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradient.bg}`}>
+              <MediaIcon className="h-20 w-20 text-white/90" />
+            </div>
           )}
 
           <button
@@ -154,7 +164,7 @@ export function StoryViewer({
         >
           <span className="min-w-0">
             <span className="block text-xs text-white/70">Beste Wahl</span>
-            <span className="block truncate font-medium">{bestPick.name}</span>
+            <span className="font-heading block truncate font-bold">{bestPick.name}</span>
           </span>
           <span className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink">
             Ansehen

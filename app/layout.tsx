@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
+import { Poppins } from 'next/font/google';
 import Link from 'next/link';
 import './globals.css';
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-heading',
+});
 
 export const metadata: Metadata = {
   title: 'Das beste Geschenk',
@@ -10,11 +17,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de">
-      <body className="min-h-screen flex flex-col">
-        <header className="border-b border-ink/10 bg-paper">
+    <html lang="de" className={poppins.variable}>
+      <body className="min-h-screen flex flex-col bg-white">
+        <header className="border-b border-ink/10 bg-white">
           <div className="mx-auto max-w-3xl px-6 py-5 flex items-center justify-between">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
+            <Link href="/" className="font-heading text-lg font-extrabold tracking-tight text-accent">
               Das beste Geschenk
             </Link>
           </div>

@@ -14,19 +14,26 @@ export default async function CategoryPage({
   params: Promise<{ category: string }>;
 }) {
   const { category: slug } = await params;
+  const categories = getAllCategories();
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
+  const gradientIndex = categories.findIndex((c) => c.slug === slug);
 
   return (
     <div>
       <Link href="/" className="text-sm text-ink/60 hover:text-ink">
         ← Alle Kategorien
       </Link>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight">{category.name}</h1>
+      <h1 className="font-heading mt-3 text-3xl font-extrabold tracking-tight">{category.name}</h1>
       <p className="mt-3 text-ink/70">{category.problem}</p>
       <div className="mt-8 space-y-5">
         {category.products.map((product) => (
-          <ProductCard key={product.id} product={product} href={buildAffiliateUrl(product)} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            href={buildAffiliateUrl(product)}
+            gradientIndex={gradientIndex}
+          />
         ))}
       </div>
     </div>

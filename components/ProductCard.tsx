@@ -1,26 +1,40 @@
 import Image from 'next/image';
 import type { Product } from '@/lib/schema';
+import { gradientFor } from '@/lib/gradients';
+import { PLACEHOLDER_IMAGE } from '@/lib/constants';
+import { MediaIcon } from '@/components/MediaIcon';
 
-export function ProductCard({ product, href }: { product: Product; href: string }) {
+export function ProductCard({
+  product,
+  href,
+  gradientIndex = 0,
+}: {
+  product: Product;
+  href: string;
+  gradientIndex?: number;
+}) {
+  const gradient = gradientFor(gradientIndex);
+  const hasRealImage = product.image !== PLACEHOLDER_IMAGE;
+
   return (
-    <div className="rounded-xl border border-ink/10 bg-white p-6">
+    <div className="rounded-2xl border border-ink/10 bg-white p-6">
       {product.rank === 'beste-wahl' && (
         <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
           Beste Wahl
         </span>
       )}
       <div className="mt-4 flex gap-5">
-        <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-lg bg-ink/5">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes="128px"
-            className="object-contain"
-          />
+        <div
+          className={`relative flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${gradient.bg}`}
+        >
+          {hasRealImage ? (
+            <Image src={product.image} alt={product.name} fill sizes="128px" className="object-cover" />
+          ) : (
+            <MediaIcon className="h-10 w-10 text-white" />
+          )}
         </div>
         <div>
-          <h3 className="text-lg font-semibold">{product.name}</h3>
+          <h3 className="font-heading text-lg font-bold">{product.name}</h3>
           <p className="mt-1 text-sm text-ink/60">{product.priceNote}</p>
           <p className="mt-3 text-sm text-ink/80">{product.whyBest}</p>
         </div>

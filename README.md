@@ -11,6 +11,8 @@ Amazon-Partnerprogramm (Affiliate-Links).
 - [x] Affiliate-Link-Builder (`lib/affiliate.ts`) – hängt den Tracking-Tag automatisch an
 - [x] Homepage: Instagram-Stories-artige Leiste oben (Video/Bild je Kategorie) +
       Grid mit allen Geschenkvorschlägen darunter
+- [x] Kräftiges, farbenfrohes Karten-Design mit Filter-Tabs pro Kategorie
+      (orientiert an einem Design-Referenzvideo)
 - [x] Kategorie-Seiten (Detailansicht je Kategorie)
 - [x] Beispiel-Kategorien: `verkehr` (Fahrrad), `gesundheit-unterwegs` (Insektenstichheiler)
 - [x] Täglicher Link-Check per GitHub Action
@@ -59,7 +61,12 @@ Jede Kategorie ist eine JSON-Datei unter `data/categories/`, z.B.:
   Fehlermeldung ab, statt live kaputt zu gehen.
 - Eine neue Kategorie = eine neue JSON-Datei. Kein Code-Änderung nötig.
 - Platzhalterbild `public/images/placeholder.jpg`, solange noch kein
-  echtes Produktfoto vorliegt.
+  echtes Produktfoto vorliegt – Komponenten erkennen das automatisch
+  (`lib/constants.ts`, `PLACEHOLDER_IMAGE`) und zeigen stattdessen ein
+  generisches Icon auf Farbverlauf statt des Platzhalterbilds an.
+- Die Verlaufsfarbe je Kategorie (Story-Kreis, Karten-Hintergrund,
+  Kategorie-Punkt) wird automatisch aus der Position der Kategorie
+  vergeben (`lib/gradients.ts`) – keine Pflege pro Kategorie nötig.
 
 ### Videos für die Stories-Leiste
 
